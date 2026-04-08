@@ -1,0 +1,24 @@
+{
+  "overview": "Secure WhatsApp is a real-time 1-on-1 messaging app with Internet Identity authentication, featuring a striking black and red design. Users can start conversations, send messages, and view full chat history — all secured by the Internet Computer.",
+  "features": [
+    "Internet Identity login with session persistence",
+    "1-on-1 direct messaging with full message history",
+    "Chat list with last message preview and timestamps",
+    "Start new chats by entering a recipient's Principal ID",
+    "Real-time message polling every 2 seconds",
+    "Black (#1a1a1a) and red (#EF4444) branding throughout",
+    "Responsive layout for both desktop and mobile",
+    "Message bubbles: red for sent, dark gray for received"
+  ],
+  "category": "productivity",
+  "tags": [
+    "messaging",
+    "chat",
+    "whatsapp",
+    "real-time",
+    "internet-identity",
+    "secure",
+    "black-red"
+  ],
+  "last_updated": "2026-04-08T22:11:52.200Z"
+}

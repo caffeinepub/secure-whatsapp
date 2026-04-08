@@ -1,0 +1,25 @@
+type Time = int;
+type Message = 
+ record {
+   content: text;
+   conversationId: ConversationId;
+   id: nat;
+   sender: principal;
+   timestamp: Time;
+ };
+type ConversationId = text;
+type Conversation = 
+ record {
+   id: ConversationId;
+   lastMessage: opt Message;
+   lastUpdated: Time;
+   participants: vec principal;
+ };
+service : {
+  deleteConversation: (otherParticipant: principal) -> ();
+  getConversations: () -> (vec Conversation) query;
+  getMessages: (otherParticipant: principal) -> (vec Message) query;
+  getNewMessages: (otherParticipant: principal, sinceTimestamp: int) ->
+   (vec Message) query;
+  sendMessage: (recipient: principal, content: text) -> (Message);
+}

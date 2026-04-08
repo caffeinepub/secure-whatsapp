@@ -1,0 +1,63 @@
+// Version: 1.0.0
+type ConversationId__199309249 = Text;
+type Conversation__78217734 =
+  {
+    id : ConversationId__199309249;
+    lastMessage : ?Message__804209456;
+    lastUpdated : Time__900049286;
+    participants : [Principal]
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Message__804209456 =
+  {
+    content : Text;
+    conversationId : ConversationId__199309249;
+    id : Nat;
+    sender : Principal;
+    timestamp : Time__900049286
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+actor {
+  stable conversations :
+    {
+      var root :
+        Node__46230540<ConversationId__199309249, Conversation__78217734>;
+      var size : Nat__490723111
+    };
+  stable deletedConversations :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<ConversationId__199309249>>;
+      var size : Nat__490723111
+    };
+  stable messages :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Message__804209456]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextMessageIdCounter :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    }
+};

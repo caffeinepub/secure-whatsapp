@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans";
+    --font-body: "Plus Jakarta Sans";
+    --font-mono: "JetBrains Mono";
+    --radius: 0.25rem;
+
+    /* Light mode (unused — app is dark-only) */
+    --background: 0.11 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.145 0 0;
+    --card-foreground: 0.94 0 0;
+    --popover: 0.18 0 0;
+    --popover-foreground: 0.94 0 0;
+
+    --primary: 0.58 0.24 24;
+    --primary-foreground: 0.99 0 0;
+
+    --secondary: 0.18 0 0;
+    --secondary-foreground: 0.82 0 0;
+    --muted: 0.18 0 0;
+    --muted-foreground: 0.52 0 0;
+
+    --accent: 0.58 0.24 24;
+    --accent-foreground: 0.99 0 0;
+
+    --destructive: 0.52 0.26 24;
+    --destructive-foreground: 0.99 0 0;
+
+    --border: 0.22 0 0;
+    --input: 0.22 0 0;
+    --ring: 0.58 0.24 24;
+
+    --chart-1: 0.58 0.24 24;
+    --chart-2: 0.62 0.18 155;
+    --chart-3: 0.68 0.16 85;
+    --chart-4: 0.52 0.22 280;
+    --chart-5: 0.56 0.21 15;
+
+    --sidebar: 0.13 0 0;
+    --sidebar-foreground: 0.94 0 0;
+    --sidebar-primary: 0.58 0.24 24;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.2 0 0;
+    --sidebar-accent-foreground: 0.82 0 0;
+    --sidebar-border: 0.2 0 0;
+    --sidebar-ring: 0.58 0.24 24;
+  }
+
+  .dark {
+    --background: 0.11 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.145 0 0;
+    --card-foreground: 0.94 0 0;
+    --popover: 0.18 0 0;
+    --popover-foreground: 0.94 0 0;
+
+    --primary: 0.58 0.24 24;
+    --primary-foreground: 0.99 0 0;
+
+    --secondary: 0.18 0 0;
+    --secondary-foreground: 0.82 0 0;
+    --muted: 0.18 0 0;
+    --muted-foreground: 0.52 0 0;
+
+    --accent: 0.58 0.24 24;
+    --accent-foreground: 0.99 0 0;
+
+    --destructive: 0.52 0.26 24;
+    --destructive-foreground: 0.99 0 0;
+
+    --border: 0.22 0 0;
+    --input: 0.22 0 0;
+    --ring: 0.58 0.24 24;
+
+    --chart-1: 0.58 0.24 24;
+    --chart-2: 0.62 0.18 155;
+    --chart-3: 0.68 0.16 85;
+    --chart-4: 0.52 0.22 280;
+    --chart-5: 0.56 0.21 15;
+
+    --sidebar: 0.13 0 0;
+    --sidebar-foreground: 0.94 0 0;
+    --sidebar-primary: 0.58 0.24 24;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.2 0 0;
+    --sidebar-accent-foreground: 0.82 0 0;
+    --sidebar-border: 0.2 0 0;
+    --sidebar-ring: 0.58 0.24 24;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .shadow-message {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+  .shadow-elevated {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+  .shadow-subtle {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: oklch(var(--border));
+    border-radius: 2px;
+  }
+  .message-sent {
+    @apply bg-primary text-primary-foreground rounded-tl-[14px] rounded-tr-[4px] rounded-bl-[14px] rounded-br-[14px];
+  }
+  .message-received {
+    @apply bg-secondary text-secondary-foreground rounded-tl-[4px] rounded-tr-[14px] rounded-bl-[14px] rounded-br-[14px];
+  }
+}
